@@ -1,14 +1,14 @@
 # 🇮🇳 ResilientMesh India — National Emergency Shelter Platform
 
-!\[HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat\&logo=html5\&logoColor=white)
-!\[CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat\&logo=css3\&logoColor=white)
-!\[JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat\&logo=javascript\&logoColor=black)
-!\[Architecture](https://img.shields.io/badge/Architecture-Offline--First-16a34a?style=flat)
-!\[Dependencies](https://img.shields.io/badge/Dependencies-Zero-0284c7?style=flat)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat\&logo=html5\&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat\&logo=css3\&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat\&logo=javascript\&logoColor=black)
+![Architecture](https://img.shields.io/badge/Architecture-Offline--First-16a34a?style=flat)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero-0284c7?style=flat)
 
 **ResilientMesh India** is a zero-dependency, offline-first emergency shelter coordination and bed-allocation web application built for pan-India disaster response. Designed to operate without cloud infrastructure or active internet connectivity, it combines client-side persistence, live hardware GPS proximity calculation, and cross-tab peer-to-peer state synchronization across all **28 States and 8 Union Territories of India**.
 
-\---
+---
 
 ## ✨ Key Features
 
@@ -50,7 +50,7 @@
 * **Time-to-Time Incident Feed:** Maintains a rolling, reverse-chronological log of the 25 most recent mesh events (logins, shelter activations, capacity updates, reservations, and check-outs) with alert highlighting and heartbeat timestamps.
 * **Mobile-First Responsive UI:** Adapts cleanly across desktop, tablet (`≤ 768px`), and compact mobile screens (`≤ 420px`), with XSS sanitization (`escapeHtml`) on rendered user input.
 
-\---
+---
 
 ## 🏗 Architecture \& Data Flow
 
@@ -58,21 +58,21 @@
 
 |Key|Contents|
 |-|-|
-|`resilient\_mesh\_india\_shelters\_all`|Array of shelter objects (ID, geo hierarchy, coordinates, capacities, amenities, coordinator, notes, timestamp)|
-|`resilient\_mesh\_india\_reservations\_all`|Array of active citizen reservations (token ID, shelter metadata, triage details, allocated bed numbers, date/time)|
-|`resilient\_mesh\_india\_timeline\_all`|Rolling array (max 25) of mesh incident feed entries|
+|`resilient_mesh_india_shelters_all`|Array of shelter objects (ID, geo hierarchy, coordinates, capacities, amenities, coordinator, notes, timestamp)|
+|`resilient_mesh_india_reservations_all`|Array of active citizen reservations (token ID, shelter metadata, triage details, allocated bed numbers, date/time)|
+|`resilient_mesh_india_timeline_all`|Rolling array (max 25) of mesh incident feed entries|
 
 ### `BroadcastChannel` Message Protocol
 
-Channel name: `emergency\_mesh\_india\_channel`
+Channel name: `emergency_mesh_india_channel`
 
 |Packet Type|Payload|Receiver Behavior|
 |-|-|-|
-|`SHELTER\_BROADCAST`|Shelter object|Inserts new shelter or updates existing record if incoming `timestamp` is newer or equal|
-|`BED\_RESERVED`|Reservation object|Deduplicates by `tokenId`, appends reservation, logs alert event, refreshes views|
-|`PERSON\_VACATED`|`{ tokenId }`|Removes reservation locally via `applyVacate(tokenId, false)` and logs checkout event|
+|`SHELTER_BROADCAST`|Shelter object|Inserts new shelter or updates existing record if incoming `timestamp` is newer or equal|
+|`BED_RESERVED`|Reservation object|Deduplicates by `tokenId`, appends reservation, logs alert event, refreshes views|
+|`PERSON_VACATED`|`{ tokenId }`|Removes reservation locally via `applyVacate(tokenId, false)` and logs checkout event|
 
-\---
+---
 
 ## 📂 Project Structure
 
@@ -86,7 +86,7 @@ Channel name: `emergency\_mesh\_india\_channel`
     └── app.js          # Storage engine, BroadcastChannel sync, GPS/Haversine logic, DOM controllers
 ```
 
-\---
+---
 
 ## 🚀 Getting Started
 
@@ -98,7 +98,7 @@ Serving over `http://localhost` (or HTTPS) is recommended so the browser permits
 
 ```bash
 # Clone the repository
-git clone \[https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
+git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
 cd <your-repo-name>
 
 # Serve locally using Python 3
@@ -118,17 +118,17 @@ Double-click `index.html` to open it directly in any modern browser. *(Note: Som
 3. Register a new shelter, reserve a bed, or vacate a citizen in **Tab 1**.
 4. Observe **Tab 2** update its shelter capacities, reservations list, KPI counters, and incident feed in real time.
 
-\---
+---
 
 ## 🧭 Usage Workflow
 
 1. **Node Login:** Enter a responder name/call sign, select an operational role (`Shelter Coordinator`, `NDRF / SDRF First Responder`, or `Displaced Citizen`), and pick your home state deployment to initialize a local node ID (`IN-XXXX`).
 2. **Command Hub:** Review real-time shelter/bed counts and the rolling mesh incident feed.
 3. **Register Shelter:** Pick a State, District, and City, verify no duplicate facility exists, adjust coordinates (or pull live device GPS), toggle amenities, and broadcast to the mesh.
-4. **Shelters \& Beds:** Filter across India by State/District/City, compare live Haversine distances from your device, and click **Reserve Bed** (or use the Quick Claim bar).
+4. **Shelters & Beds:** Filter across India by State/District/City, compare live Haversine distances from your device, and click **Reserve Bed** (or use the Quick Claim bar).
 5. **Persons Reserved:** Inspect full citizen profiles, triage priorities, and bed assignments; view/print receipts; or double-click **Mark Vacated** to check occupants out and recycle their beds.
 
-\---
+---
 
 ## ⚠️ Technical Notes \& Roadmap
 
@@ -141,7 +141,4 @@ Double-click `index.html` to open it directly in any modern browser. *(Note: Som
   * WebRTC / QR-code delta sync for true device-to-device offline replication.
   * JSON/CSV export of reservation manifests for NDRF/SDRF handoffs.
 
-\---
-
-## 
-
+---
