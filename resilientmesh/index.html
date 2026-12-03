@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResilientMesh India - National Emergency Shelter Platform</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🇮🇳</div>
+      <span>ResilientMesh India</span>
+    </div>
+
+    <nav id="headerNav" class="header-nav">
+      <button class="nav-btn" onclick="navigate('menuView')">Dashboard</button>
+      <button class="nav-btn" onclick="navigate('registerView')">Register Shelter</button>
+      <button class="nav-btn" onclick="navigate('availabilityView')">Shelters & Beds</button>
+      <button class="nav-btn" onclick="navigate('reservationsView')">Persons Reserved</button>
+    </nav>
+
+    <div class="header-user-status">
+      <div class="node-badge" id="nodeBadge">
+        <span class="pulse-dot"></span>
+        <span id="nodeIdentifier">P2P Mesh: Listening</span>
+      </div>
+      <button id="logoutBtn" class="btn btn-secondary btn-sm" style="display: none;" onclick="logout()">Exit</button>
+    </div>
+  </header>
+
+  <div class="offline-banner">
+    <span><strong>India National Disaster Mesh:</strong> Operating zero-cloud peer-to-peer data sync.</span>
+    <span id="currentJurisdictionText">Zone: Pan-India Multi-State Frequency</span>
+    <span id="lastSyncTime">Heartbeat: Active</span>
+  </div>
+
+  <main>
+    <!-- GPS HUD -->
+    <div class="gps-tracker-bar">
+      <div>
+        <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8;">
+          Live Hardware Location Tracker (Affected Area Device Fix)
+        </div>
+        <div class="gps-coords" id="liveGpsCoords">Acquiring GPS fix...</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3);" onclick="refreshDeviceLocation()">
+        Recalibrate GPS
+      </button>
+    </div>
+
+    <!-- 1. LOGIN -->
+    <section id="loginView" class="view-container active">
+      <div style="max-width: 480px; margin: 30px auto;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">National Disaster Node Login</h2>
+              <p class="card-subtitle">Generate your cryptographic peer identity locally on this hardware.</p>
+            </div>
+          </div>
+
+          <form id="loginForm">
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label for="userName">Responder Name / Officer Call Sign</label>
+              <input type="text" id="userName" placeholder="e.g., Inspector Vikram Rathore / NDRF Team 4" required />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label for="userRole">Operational Duty</label>
+              <select id="userRole" required>
+                <option value="Shelter Coordinator">Shelter Coordinator (Facility In-Charge)</option>
+                <option value="Rescue Personnel">NDRF / SDRF First Responder</option>
+                <option value="Displaced Citizen">Displaced Citizen (Seeking Shelter)</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label for="initialStateSelect">Home State Deployment</label>
+              <select id="initialStateSelect" required></select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Connect to Offline India Mesh
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD -->
+    <section id="menuView" class="view-container">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="welcomeMessage">Emergency Command Hub</h2>
+          <p class="card-subtitle">Broadcast and coordinate disaster evacuations across state & district nodes.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Active Safe Shelters</div>
+          <div class="stat-value" id="statSheltersCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Available Beds Remaining</div>
+          <div class="stat-value" style="color: var(--success);" id="statAvailableBeds">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Persons Rescued & Booked</div>
+          <div class="stat-value" style="color: var(--accent);" id="statTotalClaims">0</div>
+        </div>
+      </div>
+
+      <!-- Time-to-Time Updates Incident Feed -->
+      <div class="timeline-container">
+        <div class="card-header" style="margin-bottom: 10px;">
+          <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--secondary);">
+            ⏱ Time-to-Time Emergency Updates & Incident Feed
+          </h3>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Real-Time Mesh Broadcast</span>
+        </div>
+        <div id="timelineUpdatesList" class="timeline-list"></div>
+      </div>
+
+      <!-- Action Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+        <div class="card" style="cursor: pointer;" onclick="navigate('registerView')">
+          <h3 style="font-size: 1rem; margin-bottom: 6px;">🏛 Register New Shelter</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+            Broadcast a public sports complex, town hall, or school facility across districts.
+          </p>
+          <button class="btn btn-secondary btn-sm">Open Registration &rarr;</button>
+        </div>
+
+        <div class="card" style="cursor: pointer;" onclick="navigate('availabilityView')">
+          <h3 style="font-size: 1rem; margin-bottom: 6px;">🛌 Shelters & Proximity Matrix</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+            Explore all Indian States & Districts to check capacities and reserve beds.
+          </p>
+          <button class="btn btn-secondary btn-sm">View Directory &rarr;</button>
+        </div>
+
+        <div class="card" style="cursor: pointer;" onclick="navigate('reservationsView')">
+          <h3 style="font-size: 1rem; margin-bottom: 6px;">📋 Person Reservation Details</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+            View full citizen profiles, assigned beds, medical triage priority, and kin notes.
+          </p>
+          <button class="btn btn-secondary btn-sm">View Persons &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REGISTER SHELTER (WITH STATE/DISTRICT AUTO-PICKER) -->
+    <section id="registerView" class="view-container">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Register & Broadcast Shelter Facility</h2>
+            <p class="card-subtitle">Specify state, district, and facility coordinates for instant mesh lookup.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="navigate('menuView')">Back to Hub</button>
+        </div>
+
+        <form id="shelterRegistrationForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regState">State / UT</label>
+              <select id="regState" onchange="populateDistrictsForRegister()" required></select>
+            </div>
+            <div class="form-group">
+              <label for="regDistrict">District</label>
+              <select id="regDistrict" onchange="populateCitiesForRegister()" required></select>
+            </div>
+            <div class="form-group">
+              <label for="regCity">City / Major Area</label>
+              <select id="regCity" onchange="applyLocationToForm()" required></select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regShelterName">Shelter Name</label>
+              <input type="text" id="regShelterName" placeholder="e.g., District Indoor Sports Arena" required />
+            </div>
+            <div class="form-group">
+              <label for="regCapacity">Total Bed Capacity</label>
+              <input type="number" id="regCapacity" placeholder="e.g., 200" min="1" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regLocation">Street Address / Landmark</label>
+              <input type="text" id="regLocation" placeholder="e.g., Near Collectorate Office, MG Road" required />
+            </div>
+            <div class="form-group">
+              <label for="regCoordinates">Hardware GPS Fix (Lat, Lon)</label>
+              <div style="display: flex; gap: 6px;">
+                <input type="text" id="regCoordinates" value="12.9716, 77.5946" readonly />
+                <button type="button" class="btn btn-secondary btn-sm" onclick="useDeviceCoords()">Use Device</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label>Emergency Amenities Available</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px;">
+              <label><input type="checkbox" id="amenityWater" checked /> Potable Water</label>
+              <label><input type="checkbox" id="amenityPower" checked /> Backup Power / GenSet</label>
+              <label><input type="checkbox" id="amenityMedical" checked /> First Aid & Paramedic</label>
+              <label><input type="checkbox" id="amenityFood" checked /> Community Kitchen Rations</label>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label for="regNotes">Special Entry / Evacuation Gate Instructions</label>
+            <textarea id="regNotes" rows="2" placeholder="e.g., Main gate cleared of waterlogging. Wheelchair ramp open on West Gate."></textarea>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Sign & Broadcast Across Mesh</button>
+            <button type="button" class="btn btn-secondary" onclick="navigate('menuView')">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. SHELTER AVAILABILITY (CASCADING INDIA SEARCH) -->
+    <section id="availabilityView" class="view-container">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">India Emergency Shelter Directory</h2>
+          <p class="card-subtitle">Filter every State, District, and City to calculate distance and reserve beds.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="navigate('menuView')">Back to Hub</button>
+      </div>
+
+      <!-- CASCADING DROPDOWNS: STATE -> DISTRICT -> CITY -->
+      <div class="geo-filter-box">
+        <h3>📍 Filter Location: State ➔ District ➔ City</h3>
+        <div class="geo-grid">
+          <div class="form-group">
+            <label for="filterState">1. State / UT</label>
+            <select id="filterState" onchange="handleStateFilterChange()"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="filterDistrict">2. District</label>
+            <select id="filterDistrict" onchange="handleDistrictFilterChange()"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="filterCity">3. City / Major Area</label>
+            <select id="filterCity" onchange="handleCityFilterChange()"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Reservation Bar -->
+      <div class="quick-claim-bar" style="background: #f1f5f9; padding: 12px; border-radius: 8px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <div style="flex: 1; min-width: 260px;">
+          <select id="quickClaimDropdown" style="width: 100%;" onchange="checkQuickClaimBtn()">
+            <option value="">-- Select shelter from the active list to claim --</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-sm" id="quickClaimBtn" onclick="claimFromQuickDropdown()" disabled>
+          Claim 1 Bed from Selected
+        </button>
+      </div>
+
+      <div id="shelterListContainer" class="shelter-list"></div>
+    </section>
+
+    <!-- 5. PERSON RESERVATION DETAILS -->
+    <section id="reservationsView" class="view-container">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Person Reservation & Triage Directory</h2>
+          <p class="card-subtitle">Confirmed citizen registrations, assigned beds, kin contact, and medical priorities.</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-primary btn-sm" onclick="navigate('availabilityView')">Book Another Bed</button>
+          <button class="btn btn-secondary btn-sm" onclick="navigate('menuView')">Back to Hub</button>
+        </div>
+      </div>
+
+      <div id="reservationsContainer" class="reservation-list"></div>
+    </section>
+  </main>
+
+  <!-- BED RESERVATION MODAL -->
+  <div class="modal-backdrop" id="reserveModal">
+    <div class="modal">
+      <div class="card-header" style="margin-bottom: 14px;">
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--secondary);">Citizen Bed Allocation</h3>
+          <p class="card-subtitle" id="modalShelterName">Shelter Facility</p>
+        </div>
+      </div>
+
+      <form id="reserveForm">
+        <input type="hidden" id="modalShelterId" />
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="citizenNameInput">Citizen Full Name</label>
+            <input type="text" id="citizenNameInput" placeholder="e.g., Aarav Patel" required />
+          </div>
+          <div class="form-group">
+            <label for="citizenAgeInput">Age & Gender</label>
+            <input type="text" id="citizenAgeInput" placeholder="e.g., 34, Male" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="contactInfoInput">Local Phone / Call Sign</label>
+            <input type="text" id="contactInfoInput" placeholder="e.g., +91 98200 11223" required />
+          </div>
+          <div class="form-group">
+            <label for="emergencyContactInput">Emergency Kin Contact</label>
+            <input type="text" id="emergencyContactInput" placeholder="e.g., Sister (+91 98200 44556)" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="partySizeInput">Number of Beds Needed</label>
+            <input type="number" id="partySizeInput" min="1" max="5" value="1" required />
+          </div>
+          <div class="form-group">
+            <label for="medicalPriorityInput">Triage / Priority Level</label>
+            <select id="medicalPriorityInput">
+              <option value="Standard">Standard Allocation</option>
+              <option value="Elderly / Infant">Elderly / Infant in family</option>
+              <option value="Critical Care">Urgent Medical Attention Needed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="medicalNotesInput">Medical / Dietary Notes</label>
+          <textarea id="medicalNotesInput" rows="2" placeholder="e.g., Asthma inhaler user, requires wheelchair accommodation."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeReserveModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm & Issue Safe Token</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOOKING CONFIRMATION / RESERVATION RECEIPT MODAL -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <div class="card-header" style="margin-bottom: 14px;">
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--success);">✅ Bed Allocation Confirmed</h3>
+          <p class="card-subtitle">Separate reservation record — save or print this token.</p>
+        </div>
+      </div>
+
+      <div id="confirmDetailsBody" class="person-details-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));"></div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+        <button type="button" class="btn btn-secondary" onclick="printConfirmation()">🖨 Print / Save</button>
+        <button type="button" class="btn btn-primary" onclick="closeConfirmModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
